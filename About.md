@@ -10,5 +10,56 @@ To get started, we chose myget.org to host our build services and provide contin
 
 For authentication, PowerBI uses Common Concent in Azure AD. We decided to encapsulate AzureAD authentication code to make it easy for developers to get start, but also allow it to be swapped out, in case the dev. 
 
+We call this solution `bisharp`.
 
+So to get started, firstly install the nuget package;
 
+`install-package bisharp`
+
+Then create an instance of a PowerBiAuthentication in order to wrap up all the auth details, and it'll prompt you to enter your AzureAD credentials. It's worth noting that we never see or share these credentials; they go straight to Microsoft and always stay safe. 
+
+Once we've created that PowerBiAuthentication we just pass that to a client and use it to do some work. That client can do things like create and manage datasets, add rows to that dataset, manage dashboards and groups. 
+
+So imagine you have a class that details stuff about planes and flights. 
+
+```cs
+public class FlightInfo
+    {
+        public string Company { get; set; }
+        public int Squawk { get; set; }
+        public int Heading { get; set; }
+        public int Altitude { get; set; }
+        public string Callsign { get; set; }
+        public string ICAO { get; set; }
+        public int GroundSpeed { get; set; }
+        public object ReadingTime { get; set; }
+        public string Model { get; set; }
+        public string Manufacturer { get; set; }
+        public double Latitude { get; set; }
+        public double Longitude  { get; set; }
+    }
+```
+
+Then we can really easily add instances of this class to a dataset that we can create on the fly;
+
+```cs
+var pbi = new PowerBiAuthentication("007fb3ab-bf10-437b-9bea-1825f1086d00");
+var PowerByTheHour = "PowerByTheHour";
+var dsClient = new DatasetsClient(pbi);
+var result = dsClient.Create(PowerByTheHour, true, typeof(Classes.FlightInfo)).Result;
+var powerByTheHourDatasetId = result.id;
+
+dsClient.AddRows(powerByTheHourDatasetId, typeof(FlightInfo).Name,new TableRows<FlightInfo>()
+            {
+                rows = new List<FlightInfo>() { new FlightInfo()
+            {
+                    Altitude = 10000,
+                    GroundSpeed = 429,
+                    Heading = 322,
+                    Manufacturer = "Airbus",
+                    Model = "A330"
+                } }
+            }).Wait();
+```
+
+How easy is that? 
