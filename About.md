@@ -38,7 +38,7 @@ public class FlightInfo
 Then we can really easily add instances of this class to a dataset that we can create on the fly;
 
 ```cs
-var pbi = new PowerBiAuthentication("007fb3ab-bf10-437b-9bea-1825f1086d00");
+var pbi = new PowerBiAuthentication("{your client ID}");
 var PowerByTheHour = "PowerByTheHour";
 var dsClient = new DatasetsClient(pbi);
 var result = dsClient.Create(PowerByTheHour, true, typeof(Classes.FlightInfo)).Result;
