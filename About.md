@@ -25,18 +25,13 @@ So imagine you have a class that details stuff about planes and flights.
 ```cs
 public class FlightInfo
     {
-        public string Company { get; set; }
-        public int Squawk { get; set; }
-        public int Heading { get; set; }
         public int Altitude { get; set; }
-        public string Callsign { get; set; }
-        public string ICAO { get; set; }
         public int GroundSpeed { get; set; }
-        public object ReadingTime { get; set; }
         public string Model { get; set; }
         public string Manufacturer { get; set; }
         public double Latitude { get; set; }
         public double Longitude  { get; set; }
+       //snip
     }
 ```
 
@@ -57,9 +52,12 @@ dsClient.AddRows(powerByTheHourDatasetId, typeof(FlightInfo).Name,new TableRows<
                     GroundSpeed = 429,
                     Heading = 322,
                     Manufacturer = "Airbus",
-                    Model = "A330"
+                    Model = "A330",
+                    Latitude = 51.5008d, 
+                    Longitude = -0.1247d
+                    //snip
                 } }
             }).Wait();
 ```
 
-How easy is that? 
+How easy is that? Now you can use the really powerful features of PowerBI to build really powerful visualisations of your data.
