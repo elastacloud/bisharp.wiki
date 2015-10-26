@@ -39,12 +39,12 @@ Then we can really easily add instances of this class to a dataset that we can c
 
 ```cs
 var pbi = new PowerBiAuthentication("{your client ID}");
-var PowerByTheHour = "PowerByTheHour";
+var flightData = "flightData";
 var dsClient = new DatasetsClient(pbi);
-var result = dsClient.Create(PowerByTheHour, true, typeof(Classes.FlightInfo)).Result;
-var powerByTheHourDatasetId = result.id;
+var result = dsClient.Create(flightData, true, typeof(Classes.FlightInfo)).Result;
+var flightDataDatasetId = result.id;
 
-dsClient.AddRows(powerByTheHourDatasetId, typeof(FlightInfo).Name,new TableRows<FlightInfo>()
+dsClient.AddRows(flightDataDatasetId, typeof(FlightInfo).Name,new TableRows<FlightInfo>()
             {
                 rows = new List<FlightInfo>() { new FlightInfo()
             {
