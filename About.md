@@ -62,4 +62,22 @@ dsClient.AddRows(powerByTheHourDatasetId, typeof(FlightInfo).Name,new TableRows<
 
 How easy is that? Now you can use the really powerful features of PowerBI to build really powerful visualisations of your data.
 
-![](/images/pbiflightdata.png)
+![Flight Data report](images/pbiflightdata.png)
+
+But that's not all. You can use this library in your web applications to really easily embed your PowerBI dashboards in your own solution.
+
+So imagine you build up that Flight data report into a dashboard and it looks a little like this:
+
+![Flight Data Dash](images/pbiflightdata-dash.png)
+
+If you want that on your web app, and you don't want to have to reinvent the wheel... you can use bisharp! 
+
+![Flight Data Dash](images/pbihome-signedin.png)
+
+Plug in AzureAD for single sign on, hit the link "PowerBI" in the header:
+
+![Flight Data Dash](images/pbihome-pbth.png)
+
+And there you go. 
+
+All of this is open source. All of this is provided as samples. All of this is ready for you to take PowerBI to the next level. 
