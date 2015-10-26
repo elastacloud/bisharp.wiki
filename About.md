@@ -61,3 +61,5 @@ dsClient.AddRows(powerByTheHourDatasetId, typeof(FlightInfo).Name,new TableRows<
 ```
 
 How easy is that? Now you can use the really powerful features of PowerBI to build really powerful visualisations of your data.
+
+![](/images/pbiflightdata.png)
